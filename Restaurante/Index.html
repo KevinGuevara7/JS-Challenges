@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante</title>
+  <link rel="stylesheet" href="Css/stylos.css">
+</head>
+
+<body>
+  <nav id="nav">
+    <div id="logo">
+      <a href=""><img src="Imagenes/burguer.png"></a>
+    </div>
+
+    <ul id="listanav">
+      <li><a href="">INICIO</a></li>
+      <li><a href="">NOSOTROS</a></li>
+      <li><a id="Pedidonav" href="">PEDIDO</a></li>
+      <li><a href="">CONTACTO</a></li>
+    </ul>
+
+
+  </nav>
+
+  <h1 style="color:  #C0392B; text-align: center;">BIENVENIDO A FAST BITES</h1>
+
+  <h4 style="text-align: center; font-size: 25px;">¿Que desea ordenar?<img src="Imagenes/PIZZA.jpg" alt="" height="30px " >
+  </h4>
+
+  <div id="Containerformulario">
+    <h3 id="Text1">
+      <img src="Imagenes/Carritocompras.png" alt="" id="iconocarrito"> PEDIDO
+    </h3>
+  
+    <label class="labelform">NOMBRE</label><br>
+    <input type="text" placeholder="Nombre" id="nombreinput" class="inputformulario"><br><br>
+  
+    <label class="labelform">N° DE IDENTIFICACION</label><br>
+    <input type="text" placeholder="N° Identificacion" id="identificacioninput" class="inputformulario"><br><br>
+  
+    <label class="labelform">¿QUÉ DESEA ORDENAR?</label><br>
+    <input type="text" placeholder="producto" id="productoinput" class="inputformulario"><br><br>
+  
+    <label class="labelform">PRECIO</label><br>
+    <input type="number" placeholder="precio" id="precioinput" class="inputformulario"><br><br>
+  
+    <button onclick="button()" class="botonguardar">ENVIAR AL CARRITO DE COMPRAS</button>
+  </div>
+  
+  
+  <button onclick="mostrarVentas()">Resultado</button>
+
+  <div id="container"> </div>
+
+  <div id="container1"> </div>
+
+  <script src="Javascript/js.js"></script>
+
+</body>
+
+</html>

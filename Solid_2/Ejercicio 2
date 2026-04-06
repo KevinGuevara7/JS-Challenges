@@ -1,0 +1,86 @@
+const listaReservas = []
+let datosInfo = ""
+
+class Reserva {
+    #usuario
+    #sala
+    #fecha
+
+    constructor(usuario, sala, fecha) {
+        this.#usuario = usuario
+        this.#sala = sala
+        this.#fecha = fecha
+    }
+
+    mostrarDetalles() {
+        return `
+Usuario: ${this.#usuario}
+Sala: ${this.#sala}
+Fecha: ${this.#fecha}
+`
+    }
+}
+
+class AgregarReserva {
+    reservar() {
+        let usuario = prompt("Escribe tu nombre")
+        let sala = prompt("Escribe el nombre o ID de la sala")
+        let fecha = prompt("Escribe la fecha de la reserva")
+
+        const nuevaReserva = new Reserva(usuario, sala, fecha)
+        listaReservas.push(nuevaReserva)
+
+        saveReserva(usuario, sala, fecha)
+    }
+}
+
+async function saveReserva(usuario, sala, fecha) {
+    try {
+        const archivoHandle = await window.showSaveFilePicker({
+            suggestedName: "reservas.txt",
+            types: [{
+                description: "Archivo de texto",
+                accept: { "text/plain": [".txt"] }
+            }]
+        })
+
+        const writable = await archivoHandle.createWritable()
+
+        const newContent = usuario + "," + sala + "," + fecha + "\n"
+        await writable.write(datosInfo + newContent)
+
+        await writable.close()
+
+        alert("Reserva guardada")
+
+    } catch (error) {
+        alert("Error o cancelado: " + error.message)
+    }
+}
+
+const gestor = new AgregarReserva()
+
+function mostrarReservas() {
+    fetch("reservas.txt")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("No se pudo cargar el archivo.")
+            }
+            return response.text()
+        })
+        .then(text => {
+            datosInfo = text
+
+            let lista = datosInfo.split("\n")
+            lista.pop()
+
+            lista.forEach(item => {
+                const [usuario, sala, fecha] = item.split(",")
+                const reserva = new Reserva(usuario, sala, fecha)
+                console.log(reserva.mostrarDetalles())
+            })
+        })
+        .catch(error => {
+            console.log("Error: " + error.message)
+        })
+}

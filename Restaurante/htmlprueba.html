@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarjetas Estilo Restaurante</title>
+  <style>
+    body {
+      background-color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    #container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px;
+      gap: 20px;
+    }
+
+    .cardstyle {
+      background-color: #D9D9D9;
+      border-radius: 15px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+      border-left: 8px solid #C0392B;
+      transition: transform 0.2s ease;
+    }
+
+    .cardstyle:hover {
+      transform: scale(1.03);
+    }
+
+    .cardstyle h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .cardstyle strong {
+      color: #C0392B;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center; color:#C0392B;">Pedidos Registrados</h1>
+
+  <div id="container">
+    <!-- Ejemplo de tarjeta -->
+    <div class="cardstyle">
+      <h3><strong>Producto:</strong> Pizza Pepperoni</h3>
+      <h3><strong>Precio:</strong> $25.000</h3>
+      <h3><strong>Nombre:</strong> Juan Pérez</h3>
+      <h3><strong>ID:</strong> 123456789</h3>
+    </div>
+  </div>
+</body>
+</html>
+
